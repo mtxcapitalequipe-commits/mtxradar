@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MTX Radar | Inteligência de mercado da MTX Capital</title>
+<meta name="description" content="A newsletter de inteligência de mercado da MTX Capital. A semana do mercado em cinco minutos, direto no seu email." />
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #FF5100;
+    --orange-2: #FF8A3D;
+    --black: #111111;
+    --offwhite: #F5F3EE;
+  }
+  html, body { font-family: 'Inter', sans-serif; color: var(--black); background: var(--offwhite); }
+  h1, h2, h3, h4 { font-family: 'DM Sans', sans-serif; letter-spacing: -0.02em; }
+  .text-orange { color: var(--orange); }
+  .bg-orange { background: var(--orange); }
+  .bg-black-mtx { background: var(--black); }
+  .bg-off { background: var(--offwhite); }
+  .cta {
+    background: linear-gradient(135deg, var(--orange) 0%, var(--orange-2) 100%);
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .cta:hover { transform: translateY(-1px); box-shadow: 0 14px 32px -10px rgba(255,81,0,.5); }
+  .eyebrow { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; }
+  .hero-h1 { font-size: clamp(56px, 9vw, 130px); line-height: .95; font-weight: 600; }
+  .section-h2 { font-size: clamp(32px, 4.4vw, 56px); line-height: 1.05; }
+  .num-big { font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: clamp(48px, 6vw, 80px); line-height: 1; letter-spacing: -0.04em; }
+  .item-num { font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 14px; color: var(--orange); letter-spacing: .08em; }
+  .modal-bg { background: rgba(17,17,17,.78); backdrop-filter: blur(6px); }
+
+  /* Email mockup */
+  .mail-stage { perspective: 1800px; }
+  .mail-card {
+    position: relative;
+    background: var(--black);
+    color: white;
+    border-radius: 20px;
+    padding: 1.75rem;
+    transform: rotateY(-6deg) rotateX(4deg);
+    transform-style: preserve-3d;
+    animation: mailFloat 7s ease-in-out infinite;
+    transition: transform .6s ease;
+    box-shadow:
+      30px 50px 90px -25px rgba(0,0,0,.55),
+      0 0 0 1px rgba(255,255,255,.04) inset;
+    overflow: hidden;
+  }
+  .mail-card:hover { transform: rotateY(-3deg) rotateX(2deg) scale(1.02); }
+  .mail-card::before {
+    content:""; position:absolute; right:-1px; top:0; bottom:0; width: 60%;
+    background: radial-gradient(circle at 100% 0%, rgba(255,81,0,.18), transparent 60%);
+    pointer-events:none;
+  }
+  @keyframes mailFloat {
+    0%, 100% { transform: rotateY(-6deg) rotateX(4deg) translateY(0); }
+    50%      { transform: rotateY(-4deg) rotateX(3deg) translateY(-10px); }
+  }
+  @media (prefers-reduced-motion: reduce) { .mail-card { animation: none; } }
+  .mail-divider { height:1px; background: rgba(255,255,255,.08); }
+  .mail-section-num {
+    color: var(--orange); font-weight:600; font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+  }
+
+  /* Hero CTA inline form */
+  .hero-form {
+    display:flex; gap:.5rem; align-items:center;
+    background: white; border:1px solid #E5E2DA; border-radius: 999px;
+    padding:.4rem .4rem .4rem 1.25rem;
+    max-width: 520px;
+    box-shadow: 0 10px 30px -16px rgba(0,0,0,.15);
+  }
+  .hero-form input {
+    flex:1; border:0; padding:.85rem 0; background:transparent; outline:none; font-size:15px;
+  }
+  .hero-form button { white-space: nowrap; }
+
+  /* Pillar cards (light bg) */
+  .pillar-card {
+    background: white; border: 1px solid #E5E2DA; border-radius: 16px; padding: 1.75rem;
+    transition: transform .2s ease, border-color .2s ease;
+  }
+  .pillar-card:hover { transform: translateY(-3px); border-color: rgba(255,81,0,.4); }
+
+  /* Feature cards (dark, destacados) */
+  .feature-card {
+    position: relative;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(255,81,0,.10), transparent 60%),
+      linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01));
+    border: 1.5px solid rgba(255,81,0,.25);
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    overflow: hidden;
+  }
+  .feature-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255,81,0,.6);
+    box-shadow: 0 30px 60px -25px rgba(255,81,0,.4);
+  }
+  .feature-num {
+    width: 56px; height: 56px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 999px;
+    font-family: 'DM Sans', sans-serif; font-weight: 600;
+    background: radial-gradient(circle at 30% 30%, rgba(255,81,0,.5), rgba(255,81,0,.08) 70%);
+    border: 1px solid rgba(255,81,0,.5);
+    color: var(--orange);
+    box-shadow: 0 0 30px -5px rgba(255,81,0,.5);
+    margin-bottom: 1.5rem;
+    font-size: 18px;
+  }
+
+  input, textarea, select { font-family: 'Inter', sans-serif; }
+</style>
+</head>
+<body class="antialiased">
+
+<!-- HERO -->
+<section id="topo" class="bg-off">
+  <div class="max-w-6xl mx-auto px-6 pt-10 pb-20 md:pt-16 md:pb-28">
+    <div class="flex items-center justify-between mb-16 md:mb-20">
+      <div class="font-bold tracking-tight text-lg" style="font-family:'DM Sans',sans-serif;">MTX <span class="text-orange">CAPITAL</span></div>
+      <span class="eyebrow text-orange">Newsletter semanal</span>
+    </div>
+
+    <div class="max-w-3xl">
+      <h1 class="hero-h1 mb-8">MTX <span class="text-orange italic">Radar</span></h1>
+      <p class="text-lg md:text-xl text-neutral-700 leading-relaxed mb-10 max-w-2xl">
+        Acompanhamos os setores que movem capital no Brasil, filtramos o que importa e mandamos para o seu email. Sem resumo automático, sem clipping preguiçoso.
+      </p>
+
+      <form onsubmit="event.preventDefault(); submitRadar();" class="hero-form mb-4">
+        <input type="email" required placeholder="seu@email.com" />
+        <button type="submit" class="cta text-white font-semibold px-6 py-3 rounded-full">Entrar na lista</button>
+      </form>
+      <p class="text-sm text-neutral-500">Uma edição por semana. Cancele quando quiser.</p>
+    </div>
+  </div>
+</section>
+
+<!-- O QUE É -->
+<section class="bg-black-mtx text-white">
+  <div class="max-w-6xl mx-auto px-6 py-24 md:py-32">
+    <h2 class="section-h2 font-semibold mb-6 max-w-3xl">A semana do mercado, em cinco minutos</h2>
+    <p class="text-lg text-neutral-300 max-w-2xl mb-16 leading-relaxed">
+      A MTX Capital monitora dezenas de fontes oficiais e editoriais, separa o que realmente move o jogo nos setores em que atua, e entrega isso em um email curto, todas as sextas, às 7h.
+    </p>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="feature-card">
+        <div class="feature-num">01</div>
+        <h3 class="text-3xl font-semibold mb-4">Curado</h3>
+        <p class="text-neutral-300 leading-relaxed">Cada edição é revisada por analistas antes do envio. Sem agregação automática, sem conteúdo genérico.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num">02</div>
+        <h3 class="text-3xl font-semibold mb-4">Contextualizado</h3>
+        <p class="text-neutral-300 leading-relaxed">Além do dado, você recebe a leitura do que ele significa para o setor e para o momento.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num">03</div>
+        <h3 class="text-3xl font-semibold mb-4">Acionável</h3>
+        <p class="text-neutral-300 leading-relaxed">Construído para quem toma decisão. Sinais claros, riscos mapeados e oportunidades em tempo útil.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMATO -->
+<section class="bg-off">
+  <div class="max-w-6xl mx-auto px-6 py-24 md:py-32">
+    <h2 class="section-h2 font-semibold mb-16 max-w-3xl">O que chega no seu email toda sexta</h2>
+
+    <div class="grid md:grid-cols-2 gap-5 mb-16">
+      <div class="pillar-card">
+        <div class="item-num mb-4">01</div>
+        <h3 class="text-2xl font-semibold mb-3">Resumo macro</h3>
+        <p class="text-neutral-700 leading-relaxed">O que moveu a agulha na economia brasileira e global durante a semana, em leitura curta e sem jargão de banco.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="item-num mb-4">02</div>
+        <h3 class="text-2xl font-semibold mb-3">Destaques setoriais</h3>
+        <p class="text-neutral-700 leading-relaxed">Energia, naval, mercado de capitais, franquias e educação. Os setores que a MTX acompanha de perto, com leitura de quem opera neles.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="item-num mb-4">03</div>
+        <h3 class="text-2xl font-semibold mb-3">Indicadores-chave</h3>
+        <p class="text-neutral-700 leading-relaxed">Os números que vale a pena acompanhar na próxima semana, com a leitura do que eles sinalizam.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="item-num mb-4">04</div>
+        <h3 class="text-2xl font-semibold mb-3">Leitura recomendada</h3>
+        <p class="text-neutral-700 leading-relaxed">O relatório, o artigo ou a análise que vale seu tempo na semana. Um link só, escolhido a dedo.</p>
+      </div>
+    </div>
+
+    <p class="text-lg text-neutral-700 leading-relaxed max-w-3xl">
+      O email é projetado para ser lido em cinco minutos no café da manhã. Texto corrido, seções marcadas, sem imagem pesada e sem enrolação. O objetivo é que você termine a leitura sabendo exatamente o que aconteceu, o que vem pela frente e o que fazer com essa informação.
+    </p>
+  </div>
+</section>
+
+<!-- QUEM ESCREVE / SOBRE A MTX -->
+<section class="bg-off border-t border-neutral-200">
+  <div class="max-w-4xl mx-auto px-6 py-24 md:py-32">
+    <h2 class="section-h2 font-semibold mb-12">Feito pela MTX Capital</h2>
+
+    <div class="space-y-6 text-lg text-neutral-700 leading-relaxed border-l-2 pl-6 mb-10" style="border-color: var(--orange);">
+      <p>A MTX Capital atua na estruturação e distribuição de ativos da economia real, conectando investidores a operações com lastro, previsibilidade e governança.</p>
+      <p>Nossa atuação vai além da intermediação: estruturamos operações desde a origem, analisando risco, definindo garantias e organizando a distribuição de forma eficiente.</p>
+      <p>Criamos acesso a ativos que antes estavam restritos, mantendo critérios técnicos, segurança jurídica e alinhamento com o investidor.</p>
+      <p>A próxima etapa é consolidar essa infraestrutura em escala, utilizando tecnologia para ampliar o acesso, reduzir fricções e transformar a forma como o capital se conecta com ativos produtivos.</p>
+    </div>
+
+    <p class="text-lg text-neutral-700 leading-relaxed">
+      O Radar é a extensão natural desse trabalho. A mesma leitura de mercado que orienta as decisões de captação e alocação da MTX, agora aberta para quem quer acompanhar os mesmos setores com o mesmo nível de rigor.
+    </p>
+  </div>
+</section>
+
+<!-- MÉTRICAS -->
+<section class="bg-black-mtx text-white">
+  <div class="max-w-6xl mx-auto px-6 py-16 md:py-20">
+    <div class="grid md:grid-cols-3 gap-10 md:gap-6">
+      <div>
+        <div class="num-big text-orange mb-3">+12 anos</div>
+        <p class="text-neutral-400">de mercado</p>
+      </div>
+      <div>
+        <div class="num-big text-orange mb-3">+200M</div>
+        <p class="text-neutral-400">de receita gerada</p>
+      </div>
+      <div>
+        <div class="num-big text-orange mb-3">+150 mil</div>
+        <p class="text-neutral-400">clientes e parceiros</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="bg-off">
+  <div class="max-w-4xl mx-auto px-6 py-24 md:py-32 text-center">
+    <h2 class="section-h2 font-semibold mb-12">Pronto para receber o Radar?</h2>
+    <form onsubmit="event.preventDefault(); submitRadar();" class="hero-form mx-auto">
+      <input type="email" required placeholder="seu@email.com" />
+      <button type="submit" class="cta text-white font-semibold px-6 py-3 rounded-full">Entrar na lista</button>
+    </form>
+    <p class="text-xs text-neutral-500 mt-6">Cancele quando quiser. Seus dados são tratados conforme a LGPD.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-black-mtx text-white border-t border-neutral-900">
+  <div class="max-w-6xl mx-auto px-6 py-16">
+    <div class="grid md:grid-cols-3 gap-10 mb-12">
+      <div>
+        <div class="font-bold tracking-tight mb-4 text-lg" style="font-family:'DM Sans',sans-serif;">MTX <span class="text-orange">RADAR</span></div>
+        <p class="text-neutral-400 text-sm max-w-xs">Inteligência de mercado da MTX Capital. Toda sexta, no seu email.</p>
+      </div>
+      <div>
+        <h4 class="text-sm font-semibold mb-4">MTX Capital</h4>
+        <ul class="space-y-2 text-sm text-neutral-400">
+          <li><a href="https://mtxcapital.com.br" class="hover:text-orange">Site</a></li>
+          <li><a href="#" class="hover:text-orange">LinkedIn</a></li>
+          <li><a href="#" class="hover:text-orange">Instagram</a></li>
+          <li><a href="#" class="hover:text-orange">Privacidade</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-sm font-semibold mb-4">Aviso legal</h4>
+        <p class="text-xs text-neutral-500 leading-relaxed">O MTX Radar é uma publicação informativa e não constitui oferta, recomendação de investimento ou garantia de rentabilidade. Consulte sempre fontes oficiais antes de tomar decisões financeiras.</p>
+      </div>
+    </div>
+    <div class="border-t border-neutral-900 pt-6 flex flex-col md:flex-row justify-between text-xs text-neutral-600 gap-2">
+      <span>© 2026 MTX Capital. Todos os direitos reservados.</span>
+      <span>radar@mtxcapital.com.br</span>
+    </div>
+  </div>
+</footer>
+
+<!-- SUCCESS MODAL -->
+<div id="radar-success" class="fixed inset-0 hidden items-center justify-center modal-bg z-50 p-4">
+  <div class="bg-white rounded-2xl max-w-md w-full p-8 text-center">
+    <div class="text-orange text-5xl mb-4">✓</div>
+    <h3 class="text-2xl font-semibold mb-3" style="font-family:'DM Sans',sans-serif;">Você está na lista.</h3>
+    <p class="text-neutral-600 mb-6">A próxima edição do Radar chega na sexta, às 7h.</p>
+    <button onclick="closeRadarSuccess()" class="cta text-white font-semibold px-8 py-3 rounded-full">Fechar</button>
+  </div>
+</div>
+
+<script>
+  function submitRadar(){
+    const m = document.getElementById('radar-success');
+    m.classList.remove('hidden'); m.classList.add('flex');
+  }
+  function closeRadarSuccess(){
+    const m = document.getElementById('radar-success');
+    m.classList.add('hidden'); m.classList.remove('flex');
+  }
+</script>
+</body>
+</html>
